@@ -39,3 +39,39 @@ jobs:
           node-version: 24
       - name: Ejecutar pruebas unitarias
         run: npm test
+
+  seguridad:
+    needs: compilar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Buscar secretos en el codigo
+        run: |
+          docker run --rm -v "$PWD:/repo" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            dir /repo --verbose --redact
+
+  desplegar:
+    needs: [probar, seguridad]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el artefacto
+        uses: actions/download-artifact@v8
+        with:
+          name: sitio
+          path: sitio
+      - name: Copiar a staging
+        run: |
+          mkdir -p staging
+          cp -r sitio/. staging/
+          ls -l staging
+      - name: Verificar el despliegue
+        run: |
+          grep -q "Calculadora de promedio final" staging/index.html
+          echo "Despliegue exitoso en staging"
+      - name: Escribir el resumen
+        run: |
+          echo "### Despliegue exitoso en staging" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Autor: $GITHUB_ACTOR" >> "$GITHUB_STEP_SUMMARY"
