@@ -1,5 +1,5 @@
 // Pesos segun el silabo: cinco tareas de 10 % y un proyecto de 50 %
-const PESOS = { TA1: 0.1, TA2: 0.1, TA3: 0.1, TA4: 0.1, TA5: 0.1, PROY: 0.4 };
+const PESOS = { TA1: 0.1, TA2: 0.1, TA3: 0.1, TA4: 0.1, TA5: 0.1, PROY: 0.5 };
 const NOTA_MINIMA = 12;
 
 function calcularPromedio(notas) {
