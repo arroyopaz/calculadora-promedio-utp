@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Calculadora de promedio final</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; }
+    h1 { color: #c8102e; font-size: 24px; }
+    label { display: flex; justify-content: space-between; margin: 8px 0; }
+    input { width: 80px; }
+    #resultado { font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Calculadora de promedio final</h1>
+  <form id="formulario"></form>
+  <button id="calcular">Calcular</button>
+  <p id="resultado"></p>
+  <small>Version: __VERSION__</small>
+  <script src="promedio.js"></script>
+  <script>
+    const formulario = document.getElementById('formulario');
+    for (const e of Object.keys(PESOS)) {
+      formulario.innerHTML += `<label>${e}
+        <input id="${e}" type="number" min="0" max="20" value="14"></label>`;
+    }
+    document.getElementById('calcular').onclick = () => {
+      const salida = document.getElementById('resultado');
+      try {
+        const notas = {};
+        for (const e of Object.keys(PESOS)) {
+          notas[e] = document.getElementById(e).valueAsNumber;
+        }
+        const p = calcularPromedio(notas);
+        const estado = estaAprobado(p) ? 'APROBADO' : 'DESAPROBADO';
+        salida.textContent = `Promedio: ${p} - ${estado}`;
+      } catch (error) {
+        salida.textContent = error.message;
+      }
+    };
+  </script>
+</body>
+</html>
