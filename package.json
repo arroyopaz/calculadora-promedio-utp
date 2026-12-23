@@ -1,0 +1,10 @@
+{
+  "name": "calculadora-promedio-utp",
+  "version": "1.0.0",
+  "description": "Calculadora del promedio final - practica CI/CD",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test"
+  }
+}
